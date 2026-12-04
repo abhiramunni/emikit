@@ -78,3 +78,42 @@ header.site .wrap{display:flex;align-items:center;gap:18px;padding-top:12px;padd
 .logo b{font-family:Fraunces,serif;font-size:24px;font-weight:900;letter-spacing:.01em}
 .logo b em{color:var(--terra);font-style:normal}
 nav.main{margin-left:auto;display:flex;gap:4px;flex-wrap:wrap}
+nav.main a{color:var(--ink2);text-decoration:none;font-size:14px;font-weight:600;padding:8px 11px;border-radius:99px}
+nav.main a:hover{background:#f0e6d2;color:var(--ink)}
+.tourBtn{background:#fff;border:1px solid var(--line);border-radius:99px;padding:8px 14px;font-weight:700;font-size:13.5px;color:var(--ink)}
+.tourBtn:hover{border-color:var(--bronze)}
+@media(max-width:760px){nav.main{display:none}}
+/* ---------- hero ---------- */
+.hero{padding:34px 0 10px}
+.heroGrid{display:grid;grid-template-columns:1.05fr .95fr;gap:26px;align-items:stretch}
+@media(max-width:860px){.heroGrid{grid-template-columns:1fr}}
+.ph{position:relative;border-radius:26px;overflow:hidden;box-shadow:var(--shadow);min-height:340px}
+.ph img{width:100%;height:100%;object-fit:cover;position:absolute;inset:0;animation:kenburns 26s ease-in-out infinite alternate}
+@keyframes kenburns{from{transform:scale(1) translate(0,0)}to{transform:scale(1.12) translate(-1.5%,1.5%)}}
+.ph .cap{position:absolute;left:16px;bottom:16px;right:16px;background:rgba(26,18,11,.72);backdrop-filter:blur(8px);color:#f7efe0;border-radius:14px;padding:12px 16px;font-size:13.5px;line-height:1.45}
+.ph .cap b{color:var(--amber)}
+.heroCard{padding:30px 30px 26px;display:flex;flex-direction:column;gap:6px}
+.heroCard h1{font-size:clamp(34px,4.4vw,50px);font-weight:900;line-height:1.05}
+.heroCard h1 em{color:var(--terra);font-style:normal}
+.heroCard .lede{color:var(--ink2);font-size:16.5px;margin-top:6px}
+.emiBig{margin-top:14px;background:linear-gradient(135deg,#fbf3e2,#f6e8cd);border:1px solid #e8d5ae;border-radius:16px;padding:18px 20px}
+.emiBig .lbl{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--bronze);font-weight:800}
+.emiBig .val{font-family:Fraunces,serif;font-size:clamp(40px,5vw,54px);font-weight:900;line-height:1.05}
+.emiBig .val small{font-size:20px;color:var(--ink2);font-weight:700}
+.emiBig .sub{color:var(--ink2);font-size:14px;margin-top:2px}
+.heroChips{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.heroCta{display:flex;gap:10px;margin-top:16px;flex-wrap:wrap}
+.btn{display:inline-block;background:var(--terra);color:#fff;border:none;border-radius:99px;padding:13px 24px;font-weight:700;font-size:15px;text-decoration:none}
+.btn:hover{background:var(--terra-d)}
+.btn.ghost{background:#fff;color:var(--ink);border:1px solid var(--line)}
+.btn.ghost:hover{border-color:var(--bronze)}
+/* ---------- calculator ---------- */
+.calcGrid{display:grid;grid-template-columns:1.15fr .85fr;gap:26px;margin-top:22px;align-items:start}
+@media(max-width:860px){.calcGrid{grid-template-columns:1fr}}
+.pad{padding:26px 28px}
+.field{margin-bottom:20px}
+.field .row{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-bottom:8px}
+.field label{font-weight:700;font-size:15px}
+.field .val{font-family:Fraunces,serif;font-weight:900;font-size:20px;color:var(--bronze-d)}
+.field .val input{width:150px;text-align:right;font-family:Fraunces,serif;font-weight:900;font-size:19px;color:var(--bronze-d);border:1px solid var(--line);border-radius:10px;padding:4px 8px;background:#fff}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:8px;border-radius:99px;background:linear-gradient(90deg,var(--bronze) var(--fill,50%),#e9ddc6 var(--fill,50%));outline:none}
