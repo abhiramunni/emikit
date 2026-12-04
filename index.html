@@ -551,3 +551,60 @@ footer.site button.danger{border-color:#e08a5e;color:#f0a35e}
         <p>Usually fixed for the whole tenure, so a repo hike does not change an existing car loan. New car loans cost more now.</p>
       </div>
       <div class="card rateCard">
+        <div class="ic"><svg width="26" height="26" viewBox="0 0 26 26" fill="none"><rect x="4" y="6" width="18" height="14" rx="2" stroke="#b07d3c" stroke-width="2"/><path d="M4 10h18M8 15h4" stroke="#b07d3c" stroke-width="2" stroke-linecap="round"/></svg></div>
+        <h3>Personal loan</h3><div class="r">10.50 – 16.00%</div>
+        <p>Unsecured, so the most expensive. No asset backing it. Avoid if a cheaper loan (gold, top-up) is available.</p>
+      </div>
+      <div class="card rateCard">
+        <div class="ic"><svg width="26" height="26" viewBox="0 0 26 26" fill="none"><path d="M13 3L3 9h20L13 3z" stroke="#b07d3c" stroke-width="2" stroke-linejoin="round"/><path d="M6 11v7M10 11v7M16 11v7M20 11v7M4 21h18" stroke="#b07d3c" stroke-width="2" stroke-linecap="round"/></svg></div>
+        <h3>Education loan</h3><div class="r">8.50 – 12.00%</div>
+        <p>Often has a moratorium — no EMI while studying. Interest still adds up during that time, so check the total cost.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ BANK CHECKLIST ============ -->
+<section class="sec" id="bank">
+  <div class="wrap">
+    <span class="kicker">08 &middot; Take this to your bank</span>
+    <h2>Ask your bank these 6 questions</h2>
+    <p class="lede">Tick each one as you get a clear answer. These are the questions that decide how much the hike actually costs you.</p>
+    <ul class="checkList" id="bankList"></ul>
+    <div class="progRow">
+      <div class="ring">
+        <svg width="64" height="64" viewBox="0 0 64 64"><circle cx="32" cy="32" r="26" fill="none" stroke="#e9ddc6" stroke-width="7"/><circle id="bankRing" cx="32" cy="32" r="26" fill="none" stroke="#b07d3c" stroke-width="7" stroke-linecap="round" stroke-dasharray="163.4" stroke-dashoffset="163.4"/></svg>
+        <div class="mid"><span id="bankPct">0%</span></div>
+      </div>
+      <p class="helper" style="font-size:15px"><b id="bankCount">0 of 6</b> questions answered.<br>Write the answers down — a verbal &ldquo;don&rsquo;t worry&rdquo; from a bank is not an answer.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ GUIDES ============ -->
+<section class="sec" id="guides">
+  <div class="wrap">
+    <span class="kicker">09 &middot; Plain-language guides</span>
+    <h2>Loan words, in plain words</h2>
+    <p class="lede">Six short reads. No jargon without an explanation — tap any one to open it.</p>
+    <div class="guideGrid" id="guideGrid"></div>
+  </div>
+</section>
+
+<!-- ============ PRESETS + TOOLS ============ -->
+<section class="sec" id="tools">
+  <div class="wrap">
+    <span class="kicker">10 &middot; Save and share</span>
+    <h2>Keep your numbers</h2>
+    <p class="lede">Save up to 3 loan setups to compare later, copy a plain-text summary, or wipe everything with two taps.</p>
+    <div class="toolsGrid">
+      <div class="card pad">
+        <h3 style="font-size:22px;font-weight:900">Saved presets</h3>
+        <p class="helper">Save the current calculator settings under a name — for example &ldquo;My flat&rdquo; or &ldquo;Bank B offer&rdquo;.</p>
+        <div class="presetRow">
+          <input id="presetName" type="text" placeholder="Preset name, e.g. My flat" maxlength="40" aria-label="Preset name">
+          <button class="btn" id="presetSave" type="button">Save preset</button>
+        </div>
+        <div class="presetList" id="presetList"></div>
+        <p class="helper" id="presetMsg" style="margin-top:10px;min-height:18px"></p>
+      </div>
