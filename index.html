@@ -500,3 +500,54 @@ footer.site button.danger{border-color:#e08a5e;color:#f0a35e}
         <h2 style="font-size:26px;margin:8px 0 6px">A hike lifts FD rates too</h2>
         <p class="helper">When the repo rate rises, banks usually raise fixed-deposit rates a little as well. Your savings earn more — small comfort, but real.</p>
         <div class="mini" style="margin-top:16px"><label for="fdAmt">Deposit amount (&#8377;)</label><input id="fdAmt" type="number" min="1000" max="100000000" step="1000" value="100000"></div>
+        <div class="mini"><label for="fdRate">FD rate (% per year)</label><input id="fdRate" type="number" min="1" max="15" step="0.05" value="7"></div>
+        <div class="mini"><label for="fdYr">Years</label><input id="fdYr" type="number" min="1" max="10" step="1" value="1"></div>
+        <div class="fdBig">&#8377;<span id="fdMaturity">1,07,186</span></div>
+        <p class="helper">You earn <b>&#8377;<span id="fdGain">7,186</span></b> in interest. Maturity with quarterly compounding.</p>
+        <p class="fdNote">A rate hike usually lifts FD rates a little too — if your FD is maturing soon, check the new rates before renewing.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ AMORTISATION ============ -->
+<section class="sec" id="amort">
+  <div class="wrap">
+    <span class="kicker">06 &middot; Where your money goes</span>
+    <h2>How the balance shrinks, year by year</h2>
+    <p class="lede">Early on, most of your EMI is interest. The balance falls slowly at first, then faster. This is your calculator loan, year by year.</p>
+    <div class="card" style="margin-top:22px">
+      <div class="chart" id="amortBars"></div>
+      <p class="helper chartNote">Remaining loan balance at the end of each year. Bars show the first 10 years plus the final year.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PHOTO BAND ============ -->
+<section class="band">
+  <div class="wrap">
+    <div class="ph">
+      <img id="bandImg" src="emikit-flatlay.webp" alt="A brass calculator, a loan ledger and a cup of coffee on a wooden desk">
+      <div class="cap"><b>Do the maths before you sign.</b> A half-percent difference on a 20-year loan is lakhs of rupees. The calculator above does the hard part — you just bring the questions below to your bank.</div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ RATE GUIDE ============ -->
+<section class="sec" id="rates">
+  <div class="wrap">
+    <span class="kicker">07 &middot; Indicative, Dec 2026</span>
+    <h2>What loans cost right now</h2>
+    <p class="lede">Typical starting rates after the 4 Dec 2026 hike. Your actual rate depends on your credit score, income and the bank — always check with your lender.</p>
+    <div class="rateGrid" id="rateGrid">
+      <div class="card rateCard">
+        <div class="ic"><svg width="26" height="26" viewBox="0 0 26 26" fill="none"><path d="M3 13L13 4l10 9" stroke="#b07d3c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M6 12v9h14v-9" stroke="#b07d3c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        <h3>Home loan</h3><div class="r">8.35 – 9.50%</div>
+        <p>Cheapest loan most people ever take. Floating rates move with the repo rate; the best rates need a good credit score.</p>
+      </div>
+      <div class="card rateCard">
+        <div class="ic"><svg width="26" height="26" viewBox="0 0 26 26" fill="none"><path d="M4 16l2-5h12l2 5" stroke="#b07d3c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><rect x="3" y="16" width="20" height="5" rx="2" stroke="#b07d3c" stroke-width="2"/><circle cx="8" cy="21" r="1.8" fill="#b07d3c"/><circle cx="18" cy="21" r="1.8" fill="#b07d3c"/></svg></div>
+        <h3>Car loan</h3><div class="r">8.70 – 10.50%</div>
+        <p>Usually fixed for the whole tenure, so a repo hike does not change an existing car loan. New car loans cost more now.</p>
+      </div>
+      <div class="card rateCard">
