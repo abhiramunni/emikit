@@ -459,3 +459,44 @@ footer.site button.danger{border-color:#e08a5e;color:#f0a35e}
           <div class="o"><div class="l">Total interest</div><div class="v">&#8377;<span id="cmpAInt">54,13,879</span></div></div>
         </div>
       </div>
+      <div class="card loanCard" id="cardB">
+        <h3>Loan <span>B</span></h3>
+        <div class="mini"><label for="cmpB_amt">Loan amount (&#8377;)</label><input id="cmpB_amt" type="number" min="100000" max="20000000" step="50000" value="5000000"></div>
+        <div class="mini"><label for="cmpB_rate">Interest rate (% per year)</label><input id="cmpB_rate" type="number" min="6" max="18" step="0.05" value="9"></div>
+        <div class="mini" style="margin-bottom:0"><label for="cmpB_yr">Tenure (years)</label><input id="cmpB_yr" type="number" min="1" max="30" step="1" value="20"></div>
+        <div class="loanOut">
+          <div class="o"><div class="l">Monthly EMI</div><div class="v">&#8377;<span id="cmpBEmi">44,986</span></div></div>
+          <div class="o"><div class="l">Total interest</div><div class="v">&#8377;<span id="cmpBInt">57,96,711</span></div></div>
+        </div>
+      </div>
+    </div>
+    <p id="cmpVerdict">Loan A is cheaper by <b>&#8377;3,82,833</b> in total interest.</p>
+  </div>
+</section>
+
+<!-- ============ PREPAY + FD ============ -->
+<section class="sec" id="prepay">
+  <div class="wrap">
+    <span class="kicker">04 &middot; Fight back against the hike</span>
+    <h2>Prepay a little, finish years early</h2>
+    <p class="lede">An extra payment every month goes straight to the principal. On a 20-year loan, even a small extra amount cuts years off the end.</p>
+    <div class="split2">
+      <div class="card pad">
+        <div class="field">
+          <div class="row"><label for="ppRange">Extra payment every month</label><span class="val">&#8377;<input id="ppNum" type="number" min="0" max="50000" step="500" value="5000" aria-label="Extra payment per month in rupees"></span></div>
+          <input id="ppRange" type="range" min="0" max="50000" step="500" value="5000" aria-label="Extra payment slider">
+          <div class="rangeEnds"><span>&#8377;0</span><span>&#8377;50,000</span></div>
+        </div>
+        <div class="ppNums">
+          <div class="ppNum"><div class="l">Months saved</div><div class="v good"><span id="ppSavedMo">53</span></div></div>
+          <div class="ppNum"><div class="l">Interest saved</div><div class="v good">&#8377;<span id="ppSavedInt">13,89,250</span></div></div>
+          <div class="ppNum"><div class="l">Loan ends</div><div class="v"><span id="ppPayoff">Jul 2042</span></div></div>
+        </div>
+        <p class="plainLine" id="ppLine">With &#8377;5,000 extra a month, your loan ends <b>53 months early</b> — in Jul 2042 instead of Dec 2046.</p>
+        <p class="helper" style="margin-top:12px">Simulated month by month on your calculator loan above, at the same rate, with the extra added to every EMI. Check with your bank that there is no prepayment charge on a floating-rate home loan — usually there is none.</p>
+      </div>
+      <div class="card pad" id="fd">
+        <span class="kicker">05 &middot; The flip side</span>
+        <h2 style="font-size:26px;margin:8px 0 6px">A hike lifts FD rates too</h2>
+        <p class="helper">When the repo rate rises, banks usually raise fixed-deposit rates a little as well. Your savings earn more — small comfort, but real.</p>
+        <div class="mini" style="margin-top:16px"><label for="fdAmt">Deposit amount (&#8377;)</label><input id="fdAmt" type="number" min="1000" max="100000000" step="1000" value="100000"></div>
