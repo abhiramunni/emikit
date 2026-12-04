@@ -967,3 +967,69 @@ function buildSummary(){
   lines.push('My home loan — EMIKIt summary (Dec 2026)');
   lines.push('Loan: Rs '+fmt(c.amt)+' at '+c.rate+'% for '+c.yrs+' years');
   lines.push('Monthly EMI: Rs '+fmt(emi(c.amt,c.rate,c.yrs*12)));
+  lines.push('Total interest: Rs '+fmt(totalInterest(c.amt,c.rate,c.yrs*12))+' | Total payable: Rs '+fmt(emi(c.amt,c.rate,c.yrs*12)*c.yrs*12));
+  if(h.e2){
+    lines.push('After the 4 Dec 2026 RBI hike (+50 bps, repo 6.00%): rate '+h.a2.toFixed(2)+'%, new EMI Rs '+fmt(h.e2)+', extra Rs '+fmt(h.extra)+' a month, Rs '+fmt(h.extraTot)+' extra over the tenure.');
+    lines.push('Keeping the same EMI stretches the tenure to about '+Math.round(h.n2)+' months.');
+  }
+  if(p.saved)lines.push('Prepaying Rs '+fmt(state.pp)+' extra a month finishes the loan '+p.saved+' months early and saves about Rs '+fmt(p.savedInt)+' in interest.');
+  lines.push('Indicative calculator, not financial advice. Rates indicative for Dec 2026 — confirm with your lender.');
+  return lines.join('\n');
+}
+$('copySummary').addEventListener('click',function(){
+  var txt=buildSummary();
+  function done(){$('copyMsg').textContent='Copied — paste it into a message or note.';toast('Summary copied')}
+  if(navigator.clipboard&&navigator.clipboard.writeText){
+    navigator.clipboard.writeText(txt).then(done,function(){fallback()});
+  }else fallback();
+  function fallback(){
+    try{
+      var ta=document.createElement('textarea');ta.value=txt;ta.style.position='fixed';ta.style.opacity='0';
+      document.body.appendChild(ta);ta.select();
+      if(document.execCommand)document.execCommand('copy');
+      document.body.removeChild(ta);
+    }catch(e){}
+    done();
+  }
+});
+
+/* ---------- erase all ---------- */
+var eraseArmed=false;
+$('eraseAll').addEventListener('click',function(){
+  if(!eraseArmed){
+    eraseArmed=true;
+    $('eraseAll').textContent='Tap again to erase everything';
+    $('eraseMsg').textContent='This wipes your presets, checklist ticks and saved settings from this browser.';
+    setTimeout(function(){eraseArmed=false;$('eraseAll').textContent='Erase all my data';$('eraseMsg').textContent=''},5000);
+    return;
+  }
+  eraseArmed=false;
+  try{localStorage.removeItem(KEY)}catch(e){}
+  state=JSON.parse(JSON.stringify(DEFAULTS));
+  state.bank={};state.presets=[];
+  syncCalcInputs();syncCmpInputs();syncFdInputs();syncPrepayInput();
+  save();renderCalc();renderCmp();renderFd();renderBank();renderPresets();
+  $('eraseAll').textContent='Erase all my data';
+  $('eraseMsg').textContent='All saved data erased. Fresh start.';
+  toast('All data erased');
+});
+
+/* ---------- input sync + boot ---------- */
+function syncCalcInputs(){
+  $('amtRange').value=state.calc.amt;$('amtNum').value=state.calc.amt;
+  $('rateRange').value=state.calc.rate;$('rateNum').value=state.calc.rate;
+  $('yrRange').value=state.calc.yrs;$('yrNum').value=state.calc.yrs;
+  [$('amtRange'),$('rateRange'),$('yrRange')].forEach(fillRange);
+}
+function syncCmpInputs(){
+  $('cmpA_amt').value=state.cmp.aAmt;$('cmpA_rate').value=state.cmp.aRate;$('cmpA_yr').value=state.cmp.aYr;
+  $('cmpB_amt').value=state.cmp.bAmt;$('cmpB_rate').value=state.cmp.bRate;$('cmpB_yr').value=state.cmp.bYr;
+}
+function syncFdInputs(){
+  $('fdAmt').value=state.fd.amt;$('fdRate').value=state.fd.rate;$('fdYr').value=state.fd.yrs;
+}
+function syncPrepayInput(){
+  $('ppRange').value=state.pp;$('ppNum').value=state.pp;fillRange($('ppRange'));
+}
+bindPair($('amtRange'),$('amtNum'),function(){state.calc.amt=clamp($('amtNum').value,100000,20000000);save();renderCalc()});
+bindPair($('rateRange'),$('rateNum'),function(){state.calc.rate=clamp($('rateNum').value,6,18);save();renderCalc()});
