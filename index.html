@@ -157,3 +157,50 @@ input[type=range]::-moz-range-thumb{width:22px;height:22px;border-radius:50%;bac
 .choice .tag{font-size:11.5px;letter-spacing:.12em;text-transform:uppercase;font-weight:800;color:var(--bronze)}
 .choice h3{font-size:20px;font-weight:900;margin:6px 0 4px}
 .choice .big{font-family:Fraunces,serif;font-size:30px;font-weight:900;color:var(--terra)}
+.choice p{color:var(--ink2);font-size:14.5px;margin-top:4px}
+.verdict{margin-top:16px;background:rgba(217,164,65,.14);border:1px solid rgba(217,164,65,.4);border-radius:14px;padding:14px 18px;font-size:15.5px}
+.verdict b{color:var(--amber)}
+/* ---------- compare ---------- */
+.cmpGrid{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:22px}
+@media(max-width:760px){.cmpGrid{grid-template-columns:1fr}}
+.loanCard{padding:24px 26px;position:relative}
+.loanCard.winner{border-color:var(--amber);box-shadow:0 0 0 3px rgba(217,164,65,.35),var(--shadow)}
+.loanCard h3{font-size:22px;font-weight:900}
+.loanCard h3 span{color:var(--bronze)}
+.winBadge{position:absolute;top:-13px;right:18px;background:var(--amber);color:#2b2118;font-size:12px;font-weight:800;padding:5px 12px;border-radius:99px;box-shadow:0 4px 12px rgba(0,0,0,.2)}
+.mini{margin-bottom:14px}
+.mini label{font-size:13.5px;font-weight:700;display:block;margin-bottom:5px}
+.mini input{width:100%;border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-size:15px;background:#fff}
+.mini input:focus{outline:2px solid var(--bronze);outline-offset:1px}
+.loanOut{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:6px}
+.loanOut .o{background:#fbf6ea;border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.loanOut .o .l{font-size:11.5px;text-transform:uppercase;letter-spacing:.08em;color:var(--ink2);font-weight:700}
+.loanOut .o .v{font-family:Fraunces,serif;font-size:21px;font-weight:900;margin-top:2px}
+#cmpVerdict{margin-top:18px;text-align:center;font-size:17px}
+#cmpVerdict b{font-family:Fraunces,serif;font-size:20px}
+/* ---------- prepay + fd ---------- */
+.split2{display:grid;grid-template-columns:1.1fr .9fr;gap:26px;margin-top:22px;align-items:stretch}
+@media(max-width:860px){.split2{grid-template-columns:1fr}}
+.ppNums{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:16px}
+@media(max-width:560px){.ppNums{grid-template-columns:1fr}}
+.ppNum{background:#fbf6ea;border:1px solid var(--line);border-radius:14px;padding:14px}
+.ppNum .l{font-size:11.5px;text-transform:uppercase;letter-spacing:.08em;color:var(--ink2);font-weight:700}
+.ppNum .v{font-family:Fraunces,serif;font-size:23px;font-weight:900;margin-top:3px}
+.ppNum .v.good{color:#6d5c10}
+.fdNote{margin-top:14px;font-size:14px;color:var(--ink2);background:#f3ead9;border-radius:12px;padding:12px 14px}
+.fdBig{font-family:Fraunces,serif;font-size:38px;font-weight:900;color:var(--bronze-d)}
+/* ---------- amort chart ---------- */
+.chart{display:flex;align-items:flex-end;gap:10px;height:220px;padding:26px 26px 10px}
+.barCol{flex:1;display:flex;flex-direction:column;align-items:center;gap:7px;height:100%;justify-content:flex-end}
+.barCol .bar{width:100%;max-width:52px;border-radius:8px 8px 3px 3px;background:linear-gradient(180deg,var(--amber),var(--bronze));min-height:4px;transition:height .5s ease}
+.barCol .bar.final{background:linear-gradient(180deg,var(--terra),var(--terra-d))}
+.barCol .bv{font-size:11.5px;font-weight:700;color:var(--ink2);white-space:nowrap}
+.barCol .bl{font-size:12px;font-weight:700;color:var(--ink3)}
+.chartNote{padding:0 26px 22px}
+/* ---------- photo band ---------- */
+.band{margin-top:64px}
+.band .ph{min-height:300px}
+.band .ph .cap{max-width:520px}
+/* ---------- rate guide ---------- */
+.rateGrid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:22px}
+@media(max-width:860px){.rateGrid{grid-template-columns:1fr 1fr}}
