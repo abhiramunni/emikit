@@ -308,3 +308,65 @@ footer.site button.danger{border-color:#e08a5e;color:#f0a35e}
 <header class="site">
   <div class="wrap">
     <a class="logo" href="#top">
+      <span class="mk" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="#FAF6EF" stroke-width="2"/><text x="12" y="16" text-anchor="middle" font-size="10" font-weight="800" fill="#FAF6EF" font-family="Inter,sans-serif">&#8377;</text></svg></span>
+      <b>EMI<em>KIt</em></b>
+    </a>
+    <nav class="main">
+      <a href="#calculator">Calculator</a>
+      <a href="#hike">The hike</a>
+      <a href="#compare">Compare</a>
+      <a href="#prepay">Prepay</a>
+      <a href="#fd">FD flip side</a>
+      <a href="#guides">Guides</a>
+    </nav>
+    <button class="tourBtn replayTour" type="button">Replay tour</button>
+  </div>
+</header>
+
+<main id="top">
+<!-- ============ HERO ============ -->
+<section class="hero">
+  <div class="wrap">
+    <div class="heroGrid">
+      <div class="ph">
+        <img id="heroImg" src="emikit-hero.webp" alt="A couple holding house keys at golden hour, standing outside their new home">
+        <div class="cap"><b>4 Dec 2026:</b> the RBI raised the repo rate by 50 basis points to 6.00%. Home-loan rates follow the repo rate — so your EMI is about to move. This page shows by how much.</div>
+      </div>
+      <div class="card heroCard">
+        <span class="kicker">Home-loan EMI calculator</span>
+        <h1>The rate went up.<br><em>What does your EMI do now?</em></h1>
+        <p class="lede">One number first, everything else after. Your EMI on a &#8377;50 lakh loan at 8.50% for 20 years is:</p>
+        <div class="emiBig">
+          <div class="lbl">Your monthly EMI</div>
+          <div class="val"><small>&#8377;</small><span id="heroEmi">43,391</span><small> / month</small></div>
+          <div class="sub" id="heroSub">Total payable &#8377;1,04,13,879 &middot; interest &#8377;54,13,879</div>
+        </div>
+        <div class="heroChips">
+          <span class="pill hot">Repo 6.00% &middot; up 50 bps</span>
+          <span class="pill">FY27 GDP 7.5%</span>
+          <span class="pill">CPI 5.3%</span>
+        </div>
+        <div class="heroCta">
+          <a class="btn" href="#calculator">Work out my EMI</a>
+          <a class="btn ghost" href="#hike">See the hike impact</a>
+        </div>
+        <p class="helper" style="margin-top:12px">Plain numbers, no sign-up. Everything you type stays in this browser only.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CALCULATOR ============ -->
+<section class="sec" id="calculator">
+  <div class="wrap">
+    <span class="kicker">01 &middot; The calculator</span>
+    <h2>Your loan, your EMI</h2>
+    <p class="lede">Slide, type, watch the numbers move. The EMI formula is the one banks use: monthly rate, compounding every month.</p>
+    <div class="calcGrid">
+      <div class="card pad">
+        <div class="field">
+          <div class="row"><label for="amtRange">Loan amount</label><span class="val">&#8377;<input id="amtNum" type="number" min="100000" max="20000000" step="50000" value="5000000" aria-label="Loan amount in rupees"></span></div>
+          <input id="amtRange" type="range" min="100000" max="20000000" step="50000" value="5000000" aria-label="Loan amount slider">
+          <div class="rangeEnds"><span>&#8377;1 lakh</span><span>&#8377;2 crore</span></div>
+        </div>
+        <div class="field">
