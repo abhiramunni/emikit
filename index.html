@@ -44,3 +44,37 @@ input,select{font-family:inherit}
 #intro{position:fixed;inset:0;z-index:100;background:radial-gradient(120% 120% at 50% 0%,#3a2a1a 0%,#241a12 55%,#1a120b 100%);color:#f7efe0;display:flex;align-items:center;justify-content:center;text-align:center;transition:opacity .6s ease,visibility .6s}
 #intro.hide{opacity:0;visibility:hidden;pointer-events:none}
 #intro .inner{max-width:560px;padding:24px;animation:rise .8s ease both}
+#intro .mark{width:92px;height:92px;margin:0 auto 18px;border-radius:50%;background:linear-gradient(145deg,#e8c07a,#b07d3c 55%,#8a5f2a);display:flex;align-items:center;justify-content:center;box-shadow:0 0 0 10px rgba(217,164,65,.15),0 0 60px rgba(217,164,65,.35);animation:floaty 2.6s ease-in-out infinite}
+#intro h1{font-size:clamp(44px,8vw,72px);font-weight:900;letter-spacing:.01em;line-height:1;animation:rise .8s .15s ease both}
+#intro h1 em{color:var(--amber);font-style:normal}
+#intro .sub{margin:14px auto 0;max-width:440px;color:#e6d6bd;font-size:17px;animation:rise .8s .3s ease both}
+#intro .news{margin:18px auto 0;display:inline-block;background:rgba(217,164,65,.14);border:1px solid rgba(217,164,65,.45);color:#f2d49a;font-size:13px;font-weight:700;padding:8px 16px;border-radius:99px;animation:rise .8s .45s ease both}
+#introBarWrap{width:min(320px,80vw);height:5px;background:rgba(255,255,255,.16);border-radius:99px;margin:28px auto 16px;overflow:hidden}
+#introBar{height:100%;width:0;background:linear-gradient(90deg,var(--amber),var(--terra));border-radius:99px}
+#introSkip{background:transparent;border:1px solid rgba(247,239,224,.5);color:#f7efe0;padding:10px 26px;border-radius:99px;font-weight:700;font-size:14px;animation:rise .8s .6s ease both}
+#introSkip:hover{background:rgba(247,239,224,.12)}
+@keyframes rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+@keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+/* ---------- coach ---------- */
+#coach{position:fixed;inset:0;z-index:90;background:rgba(26,18,11,.55);display:none;align-items:flex-end;justify-content:center;padding:18px}
+#coach.open{display:flex}
+#coachCard{background:var(--card);border-radius:22px;max-width:520px;width:100%;padding:26px 26px 22px;box-shadow:0 30px 70px rgba(0,0,0,.4);animation:pop .35s ease both;border-top:5px solid var(--bronze)}
+@keyframes pop{from{opacity:0;transform:translateY(16px) scale(.98)}to{opacity:1;transform:none}}
+#coachStepNo{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--bronze);font-weight:800}
+#coachTitle{font-size:24px;font-weight:900;margin:6px 0 6px}
+#coachText{color:var(--ink2);font-size:15.5px}
+#coachDots{display:flex;gap:8px;margin:18px 0 14px}
+#coachDots i{width:26px;height:6px;border-radius:99px;background:#e7dcc8}
+#coachDots i.on{background:var(--bronze)}
+#coachBtns{display:flex;gap:10px}
+#coachBtns button{flex:1;padding:12px;border-radius:12px;font-weight:700;font-size:15px;border:1px solid var(--line);background:#fff;color:var(--ink)}
+#coachNext{background:var(--terra);border-color:var(--terra);color:#fff}
+#coachNext:hover{background:var(--terra-d)}
+/* ---------- header ---------- */
+header.site{position:sticky;top:0;z-index:40;background:rgba(250,246,239,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+header.site .wrap{display:flex;align-items:center;gap:18px;padding-top:12px;padding-bottom:12px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink)}
+.logo .mk{width:40px;height:40px;border-radius:12px;background:linear-gradient(145deg,#e8c07a,#b07d3c 60%,#8a5f2a);display:flex;align-items:center;justify-content:center;flex:none}
+.logo b{font-family:Fraunces,serif;font-size:24px;font-weight:900;letter-spacing:.01em}
+.logo b em{color:var(--terra);font-style:normal}
+nav.main{margin-left:auto;display:flex;gap:4px;flex-wrap:wrap}
