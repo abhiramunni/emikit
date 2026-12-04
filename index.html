@@ -608,3 +608,68 @@ footer.site button.danger{border-color:#e08a5e;color:#f0a35e}
         <div class="presetList" id="presetList"></div>
         <p class="helper" id="presetMsg" style="margin-top:10px;min-height:18px"></p>
       </div>
+      <div class="card pad">
+        <h3 style="font-size:22px;font-weight:900">Copy summary &amp; erase</h3>
+        <p class="helper">Copy a plain-text summary of your calculator numbers and the hike impact — paste it into a message to your bank or a family member.</p>
+        <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:16px">
+          <button class="btn" id="copySummary" type="button">Copy summary</button>
+          <button class="btn ghost" id="eraseAll" type="button">Erase all my data</button>
+        </div>
+        <p id="copyMsg"></p>
+        <p id="eraseMsg"></p>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<!-- ============ FOOTER ============ -->
+<footer class="site">
+  <div class="wrap">
+    <h3>EMIKIt</h3>
+    <p>An indicative calculator, not financial advice. Rates are indicative for Dec 2026 — confirm the exact rate, reset date and charges with your lender before deciding anything. Repo, SDF, MSF, GDP and CPI figures are from the RBI MPC decision of 4 Dec 2026 as reported by The Hindu, CNBC-TV18 and NDTV Profit.</p>
+    <p class="fine">Everything you type is saved only in this browser (localStorage, key emikit_v1). No account, no server, nothing leaves your device.</p>
+    <div class="row">
+      <button type="button" class="replayTour">Replay the tour</button>
+      <button type="button" id="backTop">Back to top</button>
+    </div>
+    <p class="fine">Built Dec 2026 &middot; EMIKIt &middot; Rates move — re-check before you borrow.</p>
+  </div>
+</footer>
+<div id="toast" role="status"></div>
+
+<script>
+(function(){
+'use strict';
+var KEY='emikit_v1';
+var $=function(id){return document.getElementById(id)};
+var MONTHS=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+function fmt(n){return Math.round(n).toLocaleString('en-IN')}
+function clamp(v,lo,hi){v=parseFloat(v);if(isNaN(v))return lo;return Math.min(hi,Math.max(lo,v))}
+function emi(P,a,n){var r=a/1200;if(r===0)return P/n;var f=Math.pow(1+r,n);return P*r*f/(f-1)}
+function totalInterest(P,a,n){return emi(P,a,n)*n-P}
+function stretchMonths(P,emiVal,a2){var r2=a2/1200;if(emiVal<=P*r2)return Infinity;return Math.log(emiVal/(emiVal-P*r2))/Math.log(1+r2)}
+function prepaySim(P,a,n,extra){
+  var r=a/1200, e=emi(P,a,n), bal=P, m=0, totInt=0;
+  while(bal>0.005 && m<600){
+    var it=bal*r, pr=e+extra-it;
+    if(pr>bal)pr=bal;
+    bal-=pr; totInt+=it; m++;
+  }
+  return {months:m, interest:totInt};
+}
+function fdMaturity(P,rate,years){return P*Math.pow(1+rate/400,4*years)}
+function payoffDate(months){var total=11+months;var y=2026+Math.floor(total/12);var mo=total%12;return MONTHS[mo]+' '+y}
+function toast(msg){var t=$('toast');t.textContent=msg;t.classList.add('show');clearTimeout(t._h);t._h=setTimeout(function(){t.classList.remove('show')},2600)}
+
+var DEFAULTS={seen:false,calc:{amt:5000000,rate:8.5,yrs:20},cmp:{aAmt:5000000,aRate:8.5,aYr:20,bAmt:5000000,bRate:9,bYr:20},pp:5000,fd:{amt:100000,rate:7,yrs:1},bank:{},presets:[]};
+var state;
+try{state=JSON.parse(localStorage.getItem(KEY))||null}catch(e){state=null}
+if(!state||typeof state!=='object')state={};
+function dflt(o,d){var r={};for(var k in d){r[k]=(o&&o[k]!==undefined)?o[k]:d[k]}return r}
+state.calc=dflt(state.calc,DEFAULTS.calc);
+state.cmp=dflt(state.cmp,DEFAULTS.cmp);
+state.fd=dflt(state.fd,DEFAULTS.fd);
+if(typeof state.pp!=='number')state.pp=DEFAULTS.pp;
+if(!state.bank||typeof state.bank!=='object')state.bank={};
+if(!Array.isArray(state.presets))state.presets=[];
