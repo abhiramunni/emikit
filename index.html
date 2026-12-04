@@ -370,3 +370,48 @@ footer.site button.danger{border-color:#e08a5e;color:#f0a35e}
           <div class="rangeEnds"><span>&#8377;1 lakh</span><span>&#8377;2 crore</span></div>
         </div>
         <div class="field">
+          <div class="row"><label for="rateRange">Interest rate (per year)</label><span class="val"><input id="rateNum" type="number" min="6" max="18" step="0.05" value="8.5" aria-label="Interest rate percent"> %</span></div>
+          <input id="rateRange" type="range" min="6" max="18" step="0.05" value="8.5" aria-label="Interest rate slider">
+          <div class="rangeEnds"><span>6% — very cheap</span><span>18% — very costly</span></div>
+        </div>
+        <div class="field" style="margin-bottom:0">
+          <div class="row"><label for="yrRange">Tenure</label><span class="val"><input id="yrNum" type="number" min="1" max="30" step="1" value="20" aria-label="Tenure in years"> years</span></div>
+          <input id="yrRange" type="range" min="1" max="30" step="1" value="20" aria-label="Tenure slider">
+          <div class="rangeEnds"><span>1 year</span><span>30 years</span></div>
+        </div>
+      </div>
+      <div class="card pad">
+        <span class="kicker">Your monthly EMI</span>
+        <div style="font-family:Fraunces,serif;font-size:44px;font-weight:900;line-height:1.1;margin:4px 0 14px">&#8377;<span id="outEmi">43,391</span><span style="font-size:16px;color:var(--ink2)"> / month</span></div>
+        <div class="outGrid">
+          <div class="out"><div class="l">Total interest</div><div class="v">&#8377;<span id="outInterest">54,13,879</span></div></div>
+          <div class="out"><div class="l">Total payable</div><div class="v">&#8377;<span id="outTotal">1,04,13,879</span></div></div>
+          <div class="out"><div class="l">Interest share</div><div class="v"><span id="outShare">52</span><small>% of what you pay</small></div></div>
+          <div class="out"><div class="l">Months</div><div class="v"><span id="outMonths">240</span><small> payments</small></div></div>
+        </div>
+        <div class="donutWrap">
+          <div class="donut" role="img" aria-label="Donut chart of principal versus interest">
+            <svg width="150" height="150" viewBox="0 0 150 150">
+              <circle cx="75" cy="75" r="60" fill="none" stroke="#e9ddc6" stroke-width="20"/>
+              <circle id="donutFg" cx="75" cy="75" r="60" fill="none" stroke="#c05f33" stroke-width="20" stroke-linecap="round" stroke-dasharray="377" stroke-dashoffset="181"/>
+            </svg>
+            <div class="mid"><b id="donutPctP">48%</b><span>principal</span></div>
+          </div>
+          <div class="legend">
+            <div class="li"><span class="sw" style="background:#b07d3c"></span>Principal — what you borrowed <b id="legP">&#8377;50,00,000</b></div>
+            <div class="li"><span class="sw" style="background:#c05f33"></span>Interest — the bank&rsquo;s share <b id="legI">&#8377;54,13,879</b></div>
+            <div class="li"><span class="sw" style="background:#d9a441"></span>Interest share <b id="legPct">52%</b></div>
+          </div>
+        </div>
+        <p class="plainLine" id="plainLine">For every &#8377;100 you borrow, you pay back about <b>&#8377;208</b> in total.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ HIKE BAND ============ -->
+<section class="sec" id="hike">
+  <div class="wrap">
+    <div class="bandDark reveal">
+      <span class="kicker" style="color:var(--amber)">02 &middot; RBI MPC decision, 4 Dec 2026</span>
+      <h2>The 50 bps hike, <em>on your loan</em></h2>
