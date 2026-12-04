@@ -249,3 +249,62 @@ input[type=range]::-moz-range-thumb{width:22px;height:22px;border-radius:50%;bac
 .presetItem button.load{background:var(--terra);border-color:var(--terra);color:#fff}
 .toolsGrid{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:22px}
 @media(max-width:760px){.toolsGrid{grid-template-columns:1fr}}
+#copyMsg,#eraseMsg{font-size:13.5px;color:var(--ink2);margin-top:10px;min-height:18px}
+#toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,80px);z-index:95;background:var(--dark);color:#f7efe0;padding:12px 22px;border-radius:99px;font-weight:700;font-size:14.5px;box-shadow:0 12px 30px rgba(0,0,0,.35);opacity:0;transition:all .35s ease;pointer-events:none}
+#toast.show{opacity:1;transform:translate(-50%,0)}
+/* ---------- footer ---------- */
+footer.site{margin-top:70px;background:var(--dark);color:#d9c8ae;padding:44px 0 34px}
+footer.site .wrap{display:grid;gap:18px}
+footer.site h3{font-size:24px;color:#f7efe0}
+footer.site p{font-size:14px;max-width:680px}
+footer.site .fine{font-size:12.5px;color:#a08c6d}
+footer.site .row{display:flex;gap:10px;flex-wrap:wrap}
+footer.site button{background:transparent;border:1px solid rgba(247,239,224,.4);color:#f7efe0;border-radius:99px;padding:9px 18px;font-weight:700;font-size:13.5px}
+footer.site button:hover{background:rgba(247,239,224,.1)}
+footer.site button.danger{border-color:#e08a5e;color:#f0a35e}
+.reveal{opacity:0;transform:translateY(18px);transition:opacity .6s ease,transform .6s ease}
+.reveal.in{opacity:1;transform:none}
+</style>
+</head>
+<body>
+
+<!-- ============ INTRO ============ -->
+<div id="intro" role="dialog" aria-label="Welcome">
+  <div class="inner">
+    <div class="mark" aria-hidden="true">
+      <svg width="52" height="52" viewBox="0 0 52 52" fill="none"><circle cx="26" cy="26" r="21" stroke="#FAF6EF" stroke-width="3"/><path d="M26 14v24M26 20l7 6M26 20l-7 6" stroke="#FAF6EF" stroke-width="3" stroke-linecap="round"/><text x="26" y="36" text-anchor="middle" font-size="15" font-weight="800" fill="#FAF6EF" font-family="Inter,sans-serif">&#8377;</text></svg>
+    </div>
+    <h1>EMI<em>KIt</em></h1>
+    <p class="sub">The rate just went up. What does your EMI do now? Work it out in plain numbers — no jargon, no sign-up.</p>
+    <div class="news">RBI MPC, 4 Dec 2026 — Repo rate raised 50 bps to 6.00%</div>
+    <div id="introBarWrap"><div id="introBar"></div></div>
+    <button id="introSkip" type="button">Skip intro</button>
+  </div>
+</div>
+
+<!-- ============ COACH ============ -->
+<div id="coach" role="dialog" aria-label="Quick tour">
+  <div id="coachCard">
+    <div id="coachStepNo">Step 1 of 3</div>
+    <h3 id="coachTitle">Set your loan</h3>
+    <p id="coachText">Start with the calculator: your loan amount, interest rate and tenure. The EMI, total interest and total payable update live as you slide.</p>
+    <div id="coachDots"><i class="on"></i><i></i><i></i></div>
+    <div id="coachBtns">
+      <button id="coachBack" type="button">Back</button>
+      <button id="coachSkip" type="button">Skip tour</button>
+      <button id="coachNext" type="button">Next</button>
+    </div>
+  </div>
+</div>
+
+<!-- ============ TICKER ============ -->
+<div class="ticker" aria-label="RBI MPC decision, 4 December 2026">
+  <div class="track" id="tickerTrack">
+    <span class="tag">RBI MPC DECISION — 4 DEC 2026</span><span>Repo rate <b>6.00%</b> (+50 bps)</span><span>SDF <b>5.75%</b></span><span>MSF / Bank Rate <b>6.25%</b></span><span>FY27 GDP forecast <b>7.5%</b></span><span>CPI <b>5.3%</b></span>
+  </div>
+</div>
+
+<!-- ============ HEADER ============ -->
+<header class="site">
+  <div class="wrap">
+    <a class="logo" href="#top">
