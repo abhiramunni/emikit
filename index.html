@@ -117,3 +117,43 @@ nav.main a:hover{background:#f0e6d2;color:var(--ink)}
 .field .val{font-family:Fraunces,serif;font-weight:900;font-size:20px;color:var(--bronze-d)}
 .field .val input{width:150px;text-align:right;font-family:Fraunces,serif;font-weight:900;font-size:19px;color:var(--bronze-d);border:1px solid var(--line);border-radius:10px;padding:4px 8px;background:#fff}
 input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:8px;border-radius:99px;background:linear-gradient(90deg,var(--bronze) var(--fill,50%),#e9ddc6 var(--fill,50%));outline:none}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:26px;height:26px;border-radius:50%;background:#fff;border:3px solid var(--bronze);box-shadow:0 3px 10px rgba(0,0,0,.25);cursor:pointer}
+input[type=range]::-moz-range-thumb{width:22px;height:22px;border-radius:50%;background:#fff;border:3px solid var(--bronze);cursor:pointer}
+.rangeEnds{display:flex;justify-content:space-between;font-size:12px;color:var(--ink3);margin-top:6px}
+.outGrid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:4px}
+.out{background:#fbf6ea;border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+.out .l{font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink2);font-weight:700}
+.out .v{font-family:Fraunces,serif;font-size:24px;font-weight:900;margin-top:2px}
+.out .v small{font-size:14px;color:var(--ink2)}
+.donutWrap{display:flex;gap:20px;align-items:center;margin-top:18px;flex-wrap:wrap}
+.donut{flex:none;position:relative;width:150px;height:150px}
+.donut svg{transform:rotate(-90deg)}
+.donut .mid{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+.donut .mid b{font-family:Fraunces,serif;font-size:22px}
+.donut .mid span{font-size:11.5px;color:var(--ink2);font-weight:700;letter-spacing:.08em;text-transform:uppercase}
+.legend{font-size:14.5px;display:grid;gap:8px}
+.legend .li{display:flex;align-items:center;gap:9px}
+.legend .sw{width:13px;height:13px;border-radius:4px;flex:none}
+.legend b{margin-left:auto;font-family:Fraunces,serif}
+.plainLine{margin-top:18px;background:#f3ead9;border-left:4px solid var(--bronze);border-radius:0 12px 12px 0;padding:13px 16px;font-size:15px;color:var(--ink)}
+.plainLine b{color:var(--bronze-d)}
+/* ---------- hike band ---------- */
+.bandDark{background:linear-gradient(160deg,#2e2114,#1d130b 70%);color:#f5ecdb;border-radius:26px;padding:34px 32px;margin-top:26px;box-shadow:var(--shadow);position:relative;overflow:hidden}
+.bandDark::after{content:"";position:absolute;right:-70px;top:-70px;width:260px;height:260px;border-radius:50%;background:radial-gradient(circle,rgba(217,164,65,.28),transparent 70%)}
+.bandDark h2{font-size:clamp(26px,3.6vw,36px);font-weight:900;line-height:1.1}
+.bandDark h2 em{color:var(--amber);font-style:normal}
+.bandDark .lede{color:#d9c8ae;margin-top:6px;max-width:620px}
+.hikeNums{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:22px}
+@media(max-width:760px){.hikeNums{grid-template-columns:1fr 1fr}}
+.hikeNum{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);border-radius:16px;padding:16px}
+.hikeNum .l{font-size:11.5px;letter-spacing:.12em;text-transform:uppercase;color:#cbb894;font-weight:800}
+.hikeNum .v{font-family:Fraunces,serif;font-size:26px;font-weight:900;margin-top:4px}
+.hikeNum .v.up{color:#f0a35e}
+.hikeNum .s{font-size:13px;color:#d9c8ae;margin-top:2px}
+.choiceGrid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:16px}
+@media(max-width:760px){.choiceGrid{grid-template-columns:1fr}}
+.choice{background:#fffdf8;color:var(--ink);border-radius:18px;padding:20px 22px;border:2px solid transparent}
+.choice.win{border-color:var(--amber)}
+.choice .tag{font-size:11.5px;letter-spacing:.12em;text-transform:uppercase;font-weight:800;color:var(--bronze)}
+.choice h3{font-size:20px;font-weight:900;margin:6px 0 4px}
+.choice .big{font-family:Fraunces,serif;font-size:30px;font-weight:900;color:var(--terra)}
