@@ -673,3 +673,74 @@ state.fd=dflt(state.fd,DEFAULTS.fd);
 if(typeof state.pp!=='number')state.pp=DEFAULTS.pp;
 if(!state.bank||typeof state.bank!=='object')state.bank={};
 if(!Array.isArray(state.presets))state.presets=[];
+function save(){try{localStorage.setItem(KEY,JSON.stringify(state))}catch(e){}}
+
+/* ---------- ticker: duplicate content for a seamless loop ---------- */
+var track=$('tickerTrack');
+track.innerHTML+=track.innerHTML;
+
+/* ---------- intro ---------- */
+var introHidden=false;
+var introDur=state.seen?1000:4000;
+var bar=$('introBar');
+bar.style.transition='width '+introDur+'ms linear';
+if(typeof requestAnimationFrame==='function'){requestAnimationFrame(function(){bar.style.width='100%'})}else{bar.style.width='100%'};
+var introTimer=setTimeout(hideIntro,introDur);
+function hideIntro(){
+  if(introHidden)return;introHidden=true;
+  clearTimeout(introTimer);
+  $('intro').classList.add('hide');
+  if(!state.seen){state.seen=true;save();openCoach();}
+}
+$('introSkip').addEventListener('click',hideIntro);
+$('intro').addEventListener('click',function(e){if(e.target===$('intro'))hideIntro()});
+
+/* ---------- coach ---------- */
+var STEPS=[
+  {t:'Set your loan',x:'Start with the calculator: your loan amount, interest rate and tenure. The EMI, total interest and total payable update live as you slide.'},
+  {t:'See what the hike costs',x:'Scroll to the dark band. It takes your loan and adds the 50 bps hike, then shows the two choices banks offer: pay more each month, or stretch the tenure.'},
+  {t:'Ask your bank, then save',x:'Use the 6-question checklist before you call your bank, and save your loan as a preset so you can compare offers later. Everything stays in this browser.'}
+];
+var coachStep=0, coachShown=false;
+function openCoach(){
+  coachShown=true;coachStep=0;renderCoach();
+  $('coach').classList.add('open');
+}
+function closeCoach(){$('coach').classList.remove('open')}
+function renderCoach(){
+  $('coachStepNo').textContent='Step '+(coachStep+1)+' of 3';
+  $('coachTitle').textContent=STEPS[coachStep].t;
+  $('coachText').textContent=STEPS[coachStep].x;
+  var dots=document.querySelectorAll('#coachDots i');
+  for(var i=0;i<dots.length;i++)dots[i].classList.toggle('on',i===coachStep);
+  $('coachNext').textContent=coachStep===2?'Done':'Next';
+  $('coachBack').style.visibility=coachStep===0?'hidden':'visible';
+}
+$('coachNext').addEventListener('click',function(){
+  if(coachStep<2){coachStep++;renderCoach()}else closeCoach();
+});
+$('coachBack').addEventListener('click',function(){
+  if(coachStep>0){coachStep--;renderCoach()}
+});
+$('coachSkip').addEventListener('click',closeCoach);
+var replayBtns=document.querySelectorAll('.replayTour');
+for(var rb=0;rb<replayBtns.length;rb++)replayBtns[rb].addEventListener('click',openCoach);
+
+/* ---------- sliders ---------- */
+function fillRange(el){var p=(el.value-el.min)/(el.max-el.min)*100;el.style.setProperty('--fill',p+'%')}
+function bindPair(range,num,apply){
+  function syncFromRange(){num.value=range.value;fillRange(range);apply()}
+  function syncFromNum(){var v=clamp(num.value,parseFloat(range.min),parseFloat(range.max));range.value=v;num.value=v;fillRange(range);apply()}
+  range.addEventListener('input',syncFromRange);
+  num.addEventListener('input',syncFromNum);
+  num.addEventListener('change',syncFromNum);
+  fillRange(range);
+}
+
+/* ---------- calculator ---------- */
+function renderCalc(){
+  var P=state.calc.amt, a=state.calc.rate, n=state.calc.yrs*12;
+  var e=emi(P,a,n), ti=e*n-P, tot=e*n;
+  var intFrac=ti/tot, pPct=Math.round(P/tot*100), iPct=100-pPct;
+  $('heroEmi').textContent=fmt(e);
+  $('heroSub').textContent='Total payable \u20B9'+fmt(tot)+' \u00B7 interest \u20B9'+fmt(ti);
