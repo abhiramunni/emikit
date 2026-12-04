@@ -882,3 +882,31 @@ var BANK=[
   {q:'Will the bank raise my EMI or stretch my tenure?',a:'Most banks stretch the tenure and keep the EMI the same. That costs more interest overall — ask which one applies to you.'},
   {q:'Is there any prepayment charge?',a:'Floating-rate home loans usually have no prepayment charge. Fixed-rate loans sometimes do — check before paying extra.'},
   {q:'Can I switch to a lower rate (balance transfer)?',a:'Moving the loan to another bank at a lower rate can save lakhs. Ask about processing fees and the new rate first.'},
+  {q:'What is my current spread over repo?',a:'Your rate = repo rate + the bank\u2019s spread. If the spread is high, negotiate it down or switch banks.'}
+];
+function renderBank(){
+  var ul=$('bankList');ul.innerHTML='';
+  var done=0;
+  BANK.forEach(function(item,i){
+    var li=document.createElement('li');
+    var isDone=!!state.bank[i];
+    if(isDone){li.classList.add('done');done++}
+    li.innerHTML='<span class="box"><svg width="15" height="15" viewBox="0 0 15 15" fill="none"><path d="M2.5 8l3.5 3.5L12.5 4" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span><span class="q">'+item.q+'</span><div class="a">'+item.a+'</div></span>';
+    li.addEventListener('click',function(){
+      state.bank[i]=!state.bank[i];save();renderBank();
+    });
+    ul.appendChild(li);
+  });
+  var pct=Math.round(done/BANK.length*100);
+  $('bankPct').textContent=pct+'%';
+  $('bankCount').textContent=done+' of '+BANK.length;
+  $('bankRing').style.strokeDashoffset=(163.4*(1-done/BANK.length)).toFixed(1);
+}
+
+/* ---------- guides ---------- */
+var GUIDES=[
+  {t:'Repo rate vs your loan',b:['The repo rate is the rate at which the RBI lends money to banks. When it goes up, banks pay more to borrow — and they pass that cost to you by raising loan rates.','On 4 Dec 2026 the repo rate went from 5.50% to 6.00%. That is a 50 basis-point hike — one basis point is 0.01%, so 50 bps is 0.50%.','Your home loan does not change the same day. It changes on your reset date, which your bank sets — usually every 3 months for floating loans.']},
+  {t:'Fixed vs floating rate',b:['A fixed rate stays the same for the whole tenure, whatever the RBI does. A floating rate moves up and down with the repo rate.','Most home loans in India are floating. That is why a repo hike reaches your EMI.','Fixed sounds safer, but banks usually price fixed loans higher to start with. Compare the total cost over the full tenure, not just the first year.']},
+  {t:'Reset dates, simply',b:['A reset date is the day your bank recalculates your floating rate. It happens on a schedule — often quarterly or yearly.','Between reset dates, your rate stays put even if the RBI moves. After the reset, the new repo rate applies.','Ask your bank for your next reset date. That is the day the 4 Dec hike actually reaches your EMI.']},
+  {t:'Prepayment charges',b:['Prepayment means paying extra towards your loan, beyond the EMI. Every extra rupee cuts the principal directly.','On floating-rate home loans, the RBI says banks cannot charge a prepayment penalty. On fixed-rate loans they sometimes can.','Even \u20B95,000 extra a month can finish a 20-year loan years early. Try the prepayment planner above with your own numbers.']},
+  {t:'Balance transfer',b:['A balance transfer means moving your home loan to another bank that offers a lower rate. The new bank pays off the old one, and you pay the new bank instead.','It makes sense when the new rate is at least 0.50% lower and you have many years left. Small savings per month add up to lakhs.','Watch the costs: processing fee, legal charges, and any prepayment charge on the old loan. Ask for the total, not just the rate.']},
