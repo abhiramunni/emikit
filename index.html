@@ -910,3 +910,60 @@ var GUIDES=[
   {t:'Reset dates, simply',b:['A reset date is the day your bank recalculates your floating rate. It happens on a schedule — often quarterly or yearly.','Between reset dates, your rate stays put even if the RBI moves. After the reset, the new repo rate applies.','Ask your bank for your next reset date. That is the day the 4 Dec hike actually reaches your EMI.']},
   {t:'Prepayment charges',b:['Prepayment means paying extra towards your loan, beyond the EMI. Every extra rupee cuts the principal directly.','On floating-rate home loans, the RBI says banks cannot charge a prepayment penalty. On fixed-rate loans they sometimes can.','Even \u20B95,000 extra a month can finish a 20-year loan years early. Try the prepayment planner above with your own numbers.']},
   {t:'Balance transfer',b:['A balance transfer means moving your home loan to another bank that offers a lower rate. The new bank pays off the old one, and you pay the new bank instead.','It makes sense when the new rate is at least 0.50% lower and you have many years left. Small savings per month add up to lakhs.','Watch the costs: processing fee, legal charges, and any prepayment charge on the old loan. Ask for the total, not just the rate.']},
+  {t:'FD laddering',b:['FD laddering means splitting your deposit into several FDs that mature in different years — say 1, 2 and 3 years — instead of one big FD.','When rates are rising, short FDs let you re-invest at the new, higher rate sooner. When rates are falling, long FDs lock the good rate in.','After a hike like this one, check FD rates before renewing a maturing deposit — a 0.25% better rate on \u20B91 lakh is \u20B9250 a year, every year.']},
+];
+function renderGuides(){
+  var g=$('guideGrid');g.innerHTML='';
+  GUIDES.forEach(function(item){
+    var d=document.createElement('div');d.className='guide';
+    var btn=document.createElement('button');btn.type='button';
+    btn.innerHTML='<span>'+item.t+'</span><span class="chev"><svg width="13" height="13" viewBox="0 0 13 13" fill="none"><path d="M2 4.5l4.5 4.5L11 4.5" stroke="#2b2118" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>';
+    var body=document.createElement('div');body.className='body';
+    item.b.forEach(function(p){var pe=document.createElement('p');pe.textContent=p;body.appendChild(pe)});
+    btn.addEventListener('click',function(){d.classList.toggle('open')});
+    d.appendChild(btn);d.appendChild(body);g.appendChild(d);
+  });
+}
+
+/* ---------- presets ---------- */
+function renderPresets(){
+  var list=$('presetList');list.innerHTML='';
+  if(state.presets.length===0){
+    list.innerHTML='<p class="helper">No presets saved yet. Set the calculator above, name it, and tap Save preset.</p>';
+    return;
+  }
+  state.presets.forEach(function(p,i){
+    var row=document.createElement('div');row.className='presetItem';
+    row.innerHTML='<b></b><span>\u20B9'+fmt(p.amt)+' at '+p.rate+'% for '+p.yrs+' yrs — EMI \u20B9'+fmt(emi(p.amt,p.rate,p.yrs*12))+'</span><span class="sp"></span>';
+    row.querySelector('b').textContent=p.name;
+    var load=document.createElement('button');load.type='button';load.className='load';load.textContent='Load';
+    load.addEventListener('click',function(){
+      state.calc={amt:p.amt,rate:p.rate,yrs:p.yrs};
+      syncCalcInputs();save();renderCalc();
+      toast('Loaded preset "'+p.name+'"');
+      document.getElementById('calculator').scrollIntoView();
+    });
+    var del=document.createElement('button');del.type='button';del.textContent='Delete';
+    del.addEventListener('click',function(){
+      state.presets.splice(i,1);save();renderPresets();toast('Preset deleted');
+    });
+    row.appendChild(load);row.appendChild(del);
+    list.appendChild(row);
+  });
+}
+$('presetSave').addEventListener('click',function(){
+  var name=$('presetName').value.trim();
+  if(!name){$('presetMsg').textContent='Give the preset a name first.';return}
+  if(state.presets.length>=3){$('presetMsg').textContent='You can save up to 3 presets. Delete one to add another.';return}
+  state.presets.push({name:name,amt:state.calc.amt,rate:state.calc.rate,yrs:state.calc.yrs});
+  $('presetName').value='';$('presetMsg').textContent='Saved "'+name+'".';
+  save();renderPresets();toast('Preset saved');
+});
+
+/* ---------- copy summary ---------- */
+function buildSummary(){
+  var c=state.calc, h=state._hike||{}, p=state._pp||{};
+  var lines=[];
+  lines.push('My home loan — EMIKIt summary (Dec 2026)');
+  lines.push('Loan: Rs '+fmt(c.amt)+' at '+c.rate+'% for '+c.yrs+' years');
+  lines.push('Monthly EMI: Rs '+fmt(emi(c.amt,c.rate,c.yrs*12)));
