@@ -204,3 +204,48 @@ input[type=range]::-moz-range-thumb{width:22px;height:22px;border-radius:50%;bac
 /* ---------- rate guide ---------- */
 .rateGrid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:22px}
 @media(max-width:860px){.rateGrid{grid-template-columns:1fr 1fr}}
+@media(max-width:520px){.rateGrid{grid-template-columns:1fr}}
+.rateCard{padding:22px}
+.rateCard .ic{width:46px;height:46px;border-radius:13px;background:#f6eeda;display:flex;align-items:center;justify-content:center;margin-bottom:12px}
+.rateCard h3{font-size:19px;font-weight:900}
+.rateCard .r{font-family:Fraunces,serif;font-size:25px;font-weight:900;color:var(--bronze-d);margin:4px 0}
+.rateCard p{font-size:14px;color:var(--ink2)}
+/* ---------- checklist ---------- */
+.checkList{list-style:none;margin-top:20px;display:grid;gap:10px}
+.checkList li{display:flex;gap:13px;align-items:flex-start;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:15px 17px;cursor:pointer;transition:border-color .2s}
+.checkList li:hover{border-color:var(--bronze)}
+.checkList li.done{border-color:var(--amber);background:#fbf4e2}
+.checkList input{position:absolute;opacity:0;pointer-events:none}
+.checkList .box{flex:none;width:26px;height:26px;border-radius:8px;border:2px solid #c9b995;margin-top:1px;display:flex;align-items:center;justify-content:center;background:#fff}
+.checkList li.done .box{background:var(--bronze);border-color:var(--bronze)}
+.checkList .box svg{opacity:0}
+.checkList li.done .box svg{opacity:1}
+.checkList .q{font-weight:700;font-size:15.5px}
+.checkList .a{font-size:13.5px;color:var(--ink2);margin-top:2px}
+.progRow{display:flex;align-items:center;gap:14px;margin-top:18px}
+.ring{position:relative;width:64px;height:64px;flex:none}
+.ring svg{transform:rotate(-90deg)}
+.ring .mid{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-family:Fraunces,serif;font-weight:900;font-size:16px}
+/* ---------- guides ---------- */
+.guideGrid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:22px}
+@media(max-width:760px){.guideGrid{grid-template-columns:1fr}}
+.guide{border:1px solid var(--line);border-radius:16px;background:var(--card);overflow:hidden}
+.guide button{width:100%;text-align:left;background:none;border:none;padding:18px 20px;display:flex;align-items:center;gap:12px;font-size:16.5px;font-weight:800;color:var(--ink)}
+.guide button .chev{margin-left:auto;flex:none;width:28px;height:28px;border-radius:50%;background:#f3ead9;display:flex;align-items:center;justify-content:center;transition:transform .25s}
+.guide.open button .chev{transform:rotate(180deg)}
+.guide .body{display:none;padding:0 20px 18px;color:var(--ink2);font-size:15px}
+.guide.open .body{display:block}
+.guide .body p{margin-bottom:8px}
+.guide .body p:last-child{margin-bottom:0}
+/* ---------- presets + tools ---------- */
+.presetRow{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+.presetRow input{flex:1;min-width:180px;border:1px solid var(--line);border-radius:12px;padding:12px 14px;font-size:15px;background:#fff}
+.presetList{display:grid;gap:10px;margin-top:14px}
+.presetItem{display:flex;align-items:center;gap:12px;background:#fbf6ea;border:1px solid var(--line);border-radius:12px;padding:12px 16px;flex-wrap:wrap}
+.presetItem b{font-family:Fraunces,serif;font-size:17px}
+.presetItem span{color:var(--ink2);font-size:13.5px}
+.presetItem .sp{flex:1}
+.presetItem button{border:1px solid var(--line);background:#fff;border-radius:99px;padding:7px 14px;font-weight:700;font-size:13px}
+.presetItem button.load{background:var(--terra);border-color:var(--terra);color:#fff}
+.toolsGrid{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:22px}
+@media(max-width:760px){.toolsGrid{grid-template-columns:1fr}}
