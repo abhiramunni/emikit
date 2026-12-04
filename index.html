@@ -1033,3 +1033,24 @@ function syncPrepayInput(){
 }
 bindPair($('amtRange'),$('amtNum'),function(){state.calc.amt=clamp($('amtNum').value,100000,20000000);save();renderCalc()});
 bindPair($('rateRange'),$('rateNum'),function(){state.calc.rate=clamp($('rateNum').value,6,18);save();renderCalc()});
+bindPair($('yrRange'),$('yrNum'),function(){state.calc.yrs=clamp($('yrNum').value,1,30);save();renderCalc()});
+bindPair($('ppRange'),$('ppNum'),function(){state.pp=clamp($('ppNum').value,0,50000);save();renderPrepay()});
+$('backTop').addEventListener('click',function(){window.scrollTo(0,0)});
+
+syncCalcInputs();syncCmpInputs();syncFdInputs();syncPrepayInput();
+renderCalc();renderCmp();renderFd();renderBank();renderGuides();renderPresets();
+
+/* ---------- reveal on scroll ---------- */
+var revs=document.querySelectorAll('.reveal');
+if('IntersectionObserver' in window){
+  var io=new IntersectionObserver(function(es){
+    es.forEach(function(en){if(en.isIntersecting){en.target.classList.add('in');io.unobserve(en.target)}});
+  },{threshold:.12});
+  revs.forEach(function(r){io.observe(r)});
+}else{
+  revs.forEach(function(r){r.classList.add('in')});
+}
+})();
+</script>
+</body>
+</html>
