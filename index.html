@@ -415,3 +415,47 @@ footer.site button.danger{border-color:#e08a5e;color:#f0a35e}
     <div class="bandDark reveal">
       <span class="kicker" style="color:var(--amber)">02 &middot; RBI MPC decision, 4 Dec 2026</span>
       <h2>The 50 bps hike, <em>on your loan</em></h2>
+      <p class="lede">The repo rate went from 5.50% to 6.00%. If your home-loan rate rises by the same 0.50%, here is exactly what changes on the loan above.</p>
+      <div class="hikeNums">
+        <div class="hikeNum"><div class="l">Your rate now</div><div class="v"><span id="hikeOldRate">8.50</span>%</div><div class="s">before the hike</div></div>
+        <div class="hikeNum"><div class="l">Your rate after</div><div class="v up"><span id="hikeNewRate">9.00</span>%</div><div class="s">+ 0.50% from the hike</div></div>
+        <div class="hikeNum"><div class="l">New EMI</div><div class="v">&#8377;<span id="hikeNewEmi">44,986</span></div><div class="s">per month, same tenure</div></div>
+        <div class="hikeNum"><div class="l">Extra every month</div><div class="v up">+ &#8377;<span id="hikeExtraMo">1,595</span></div><div class="s">&#8377;<span id="hikeExtraTotal">3,82,833</span> extra over the full tenure</div></div>
+      </div>
+      <div class="choiceGrid">
+        <div class="choice" id="choiceA">
+          <div class="tag">Choice A &middot; Pay more each month</div>
+          <h3>Pay the higher EMI</h3>
+          <div class="big">&#8377;<span id="choiceAEmi">44,986</span> / month</div>
+          <p>Tenure stays <b>20 years</b>. You finish on the same date, paying a little more every month.</p>
+        </div>
+        <div class="choice" id="choiceB">
+          <div class="tag">Choice B &middot; Keep the same EMI</div>
+          <h3>Stretch the tenure</h3>
+          <div class="big"><span id="choiceBTenure">22 yrs 3 mths</span></div>
+          <p>EMI stays <b>&#8377;<span id="choiceBEmi">43,391</span></b> a month, but the loan runs <b><span id="choiceBExtra">27</span> months longer</b>.</p>
+        </div>
+      </div>
+      <p class="verdict" id="hikeVerdict">Verdict: paying the higher EMI costs less overall — about <b>&#8377;7,99,034 less interest</b> than stretching the tenure.</p>
+      <p class="helper" style="color:#cbb894;margin-top:14px">Banks usually stretch the tenure by default and keep your EMI the same. Ask your bank which one it will do — it changes how much interest you pay by lakhs.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ COMPARE ============ -->
+<section class="sec" id="compare">
+  <div class="wrap">
+    <span class="kicker">03 &middot; Two loans, side by side</span>
+    <h2>Compare two loans</h2>
+    <p class="lede">Two banks, two rates — or the same loan before and after a balance transfer. A small rate difference is a big money difference over 20 years.</p>
+    <div class="cmpGrid">
+      <div class="card loanCard" id="cardA">
+        <h3>Loan <span>A</span></h3>
+        <div class="mini"><label for="cmpA_amt">Loan amount (&#8377;)</label><input id="cmpA_amt" type="number" min="100000" max="20000000" step="50000" value="5000000"></div>
+        <div class="mini"><label for="cmpA_rate">Interest rate (% per year)</label><input id="cmpA_rate" type="number" min="6" max="18" step="0.05" value="8.5"></div>
+        <div class="mini" style="margin-bottom:0"><label for="cmpA_yr">Tenure (years)</label><input id="cmpA_yr" type="number" min="1" max="30" step="1" value="20"></div>
+        <div class="loanOut">
+          <div class="o"><div class="l">Monthly EMI</div><div class="v">&#8377;<span id="cmpAEmi">43,391</span></div></div>
+          <div class="o"><div class="l">Total interest</div><div class="v">&#8377;<span id="cmpAInt">54,13,879</span></div></div>
+        </div>
+      </div>
