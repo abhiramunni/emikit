@@ -744,3 +744,73 @@ function renderCalc(){
   var intFrac=ti/tot, pPct=Math.round(P/tot*100), iPct=100-pPct;
   $('heroEmi').textContent=fmt(e);
   $('heroSub').textContent='Total payable \u20B9'+fmt(tot)+' \u00B7 interest \u20B9'+fmt(ti);
+  $('outEmi').textContent=fmt(e);
+  $('outInterest').textContent=fmt(ti);
+  $('outTotal').textContent=fmt(tot);
+  $('outShare').textContent=iPct;
+  $('outMonths').textContent=n;
+  $('donutFg').style.strokeDashoffset=(377*(1-intFrac)).toFixed(1);
+  $('donutPctP').textContent=pPct+'%';
+  $('legP').textContent='\u20B9'+fmt(P);
+  $('legI').textContent='\u20B9'+fmt(ti);
+  $('legPct').textContent=iPct+'%';
+  $('plainLine').innerHTML='For every \u20B9 100 you borrow, you pay back about <b>\u20B9'+Math.round(tot/P*100)+'</b> in total.';
+  renderHike();renderPrepay();renderAmort();
+}
+function renderHike(){
+  var P=state.calc.amt, a=state.calc.rate, n=state.calc.yrs*12;
+  var a2=a+0.5, e=emi(P,a,n), e2=emi(P,a2,n);
+  var extra=e2-e, extraTot=extra*n;
+  $('hikeOldRate').textContent=a.toFixed(2);
+  $('hikeNewRate').textContent=a2.toFixed(2);
+  $('hikeNewEmi').textContent=fmt(e2);
+  $('hikeExtraMo').textContent=fmt(extra);
+  $('hikeExtraTotal').textContent=fmt(extraTot);
+  $('choiceAEmi').textContent=fmt(e2);
+  var n2=stretchMonths(P,e,a2);
+  var yrs=Math.floor(n2/12), mths=Math.round(n2%12);
+  if(mths===12){yrs++;mths=0}
+  $('choiceBTenure').textContent=yrs+' yrs '+mths+' mths';
+  $('choiceBEmi').textContent=fmt(e);
+  $('choiceBExtra').textContent=Math.round(n2-n);
+  var intA=e2*n-P, intB=e*n2-P;
+  var diff=Math.abs(intB-intA);
+  if(intA<=intB){
+    $('hikeVerdict').innerHTML='Verdict: paying the higher EMI costs less overall — about <b>\u20B9'+fmt(diff)+' less interest</b> than stretching the tenure.';
+    $('choiceA').classList.add('win');$('choiceB').classList.remove('win');
+  }else{
+    $('hikeVerdict').innerHTML='Verdict: stretching the tenure costs less overall here — about <b>\u20B9'+fmt(diff)+' less interest</b> than paying the higher EMI. Check both numbers with your bank.';
+    $('choiceB').classList.add('win');$('choiceA').classList.remove('win');
+  }
+  state._hike={e:e,e2:e2,a:a,a2:a2,extra:extra,extraTot:extraTot,n:n,n2:n2,intA:intA,intB:intB};
+}
+
+/* ---------- compare ---------- */
+function readCmp(){
+  state.cmp.aAmt=clamp($('cmpA_amt').value,100000,20000000);
+  state.cmp.aRate=clamp($('cmpA_rate').value,6,18);
+  state.cmp.aYr=clamp($('cmpA_yr').value,1,30);
+  state.cmp.bAmt=clamp($('cmpB_amt').value,100000,20000000);
+  state.cmp.bRate=clamp($('cmpB_rate').value,6,18);
+  state.cmp.bYr=clamp($('cmpB_yr').value,1,30);
+  save();
+}
+function renderCmp(){
+  var c=state.cmp;
+  var ea=emi(c.aAmt,c.aRate,c.aYr*12), eb=emi(c.bAmt,c.bRate,c.bYr*12);
+  var ia=ea*c.aYr*12-c.aAmt, ib=eb*c.bYr*12-c.bAmt;
+  $('cmpAEmi').textContent=fmt(ea);$('cmpAInt').textContent=fmt(ia);
+  $('cmpBEmi').textContent=fmt(eb);$('cmpBInt').textContent=fmt(ib);
+  var diff=Math.abs(ia-ib);
+  var cardA=$('cardA'), cardB=$('cardB');
+  var oldA=cardA.querySelector('.winBadge'), oldB=cardB.querySelector('.winBadge');
+  if(oldA)oldA.remove();if(oldB)oldB.remove();
+  var badge=document.createElement('span');badge.className='winBadge';
+  if(ia<ib){
+    badge.textContent='Cheaper by \u20B9'+fmt(diff)+' interest';cardA.appendChild(badge);
+    cardA.classList.add('winner');cardB.classList.remove('winner');
+    $('cmpVerdict').innerHTML='Loan A is cheaper by <b>\u20B9'+fmt(diff)+'</b> in total interest.';
+  }else if(ib<ia){
+    badge.textContent='Cheaper by \u20B9'+fmt(diff)+' interest';cardB.appendChild(badge);
+    cardB.classList.add('winner');cardA.classList.remove('winner');
+    $('cmpVerdict').innerHTML='Loan B is cheaper by <b>\u20B9'+fmt(diff)+'</b> in total interest.';
