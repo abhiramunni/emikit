@@ -814,3 +814,71 @@ function renderCmp(){
     badge.textContent='Cheaper by \u20B9'+fmt(diff)+' interest';cardB.appendChild(badge);
     cardB.classList.add('winner');cardA.classList.remove('winner');
     $('cmpVerdict').innerHTML='Loan B is cheaper by <b>\u20B9'+fmt(diff)+'</b> in total interest.';
+  }else{
+    cardA.classList.remove('winner');cardB.classList.remove('winner');
+    $('cmpVerdict').innerHTML='Both loans cost the same in total interest.';
+  }
+  state._cmp={ea:ea,eb:eb,ia:ia,ib:ib};
+}
+['cmpA_amt','cmpA_rate','cmpA_yr','cmpB_amt','cmpB_rate','cmpB_yr'].forEach(function(id){
+  $(id).addEventListener('input',function(){readCmp();renderCmp()});
+  $(id).addEventListener('change',function(){readCmp();renderCmp()});
+});
+
+/* ---------- prepay ---------- */
+function renderPrepay(){
+  var P=state.calc.amt, a=state.calc.rate, n=state.calc.yrs*12;
+  var sim=prepaySim(P,a,n,state.pp);
+  var saved=n-sim.months;
+  var baseInt=totalInterest(P,a,n);
+  var savedInt=Math.max(0,baseInt-sim.interest);
+  $('ppSavedMo').textContent=saved;
+  $('ppSavedInt').textContent=fmt(savedInt);
+  $('ppPayoff').textContent=payoffDate(sim.months);
+  $('ppLine').innerHTML='With \u20B9'+fmt(state.pp)+' extra a month, your loan ends <b>'+saved+' months early</b> — in '+payoffDate(sim.months)+' instead of '+payoffDate(n)+'.';
+  state._pp={saved:saved,savedInt:savedInt,months:sim.months};
+}
+
+/* ---------- FD ---------- */
+function renderFd(){
+  state.fd.amt=clamp($('fdAmt').value,1000,100000000);
+  state.fd.rate=clamp($('fdRate').value,1,15);
+  state.fd.yrs=clamp($('fdYr').value,1,10);
+  var m=fdMaturity(state.fd.amt,state.fd.rate,state.fd.yrs);
+  $('fdMaturity').textContent=fmt(m);
+  $('fdGain').textContent=fmt(m-state.fd.amt);
+  save();
+}
+['fdAmt','fdRate','fdYr'].forEach(function(id){
+  $(id).addEventListener('input',renderFd);
+  $(id).addEventListener('change',renderFd);
+});
+
+/* ---------- amortisation chart ---------- */
+function renderAmort(){
+  var P=state.calc.amt, a=state.calc.rate, n=state.calc.yrs*12;
+  var r=a/1200, e=emi(P,a,n), bal=P;
+  var years=[];var totalYrs=state.calc.yrs;
+  var wanted={};var y;
+  for(y=1;y<=Math.min(10,totalYrs);y++)wanted[y]=true;
+  wanted[totalYrs]=true;
+  for(y=1;y<=totalYrs;y++){
+    for(var m=0;m<12 && bal>0;m++){var it=bal*r;var pr=e-it;if(pr>bal)pr=bal;bal-=pr}
+    if(wanted[y])years.push({yr:y,bal:Math.max(0,bal)});
+  }
+  var html='';
+  years.forEach(function(d){
+    var h=Math.max(2,Math.round(d.bal/P*100));
+    var lbl=d.bal>=100000?('\u20B9'+(d.bal/100000).toFixed(1)+'L'):('\u20B9'+fmt(d.bal));
+    html+='<div class="barCol"><div class="bv">'+lbl+'</div><div class="bar'+(d.yr===totalYrs?' final':'')+'" style="height:'+h+'%"></div><div class="bl">Yr '+d.yr+'</div></div>';
+  });
+  $('amortBars').innerHTML=html;
+}
+
+/* ---------- bank checklist ---------- */
+var BANK=[
+  {q:'Is my loan floating or fixed?',a:'Floating moves with the repo rate; fixed stays the same. Only floating loans change after a hike.'},
+  {q:'When is my next reset date?',a:'Floating loans reset on a fixed date — often every 3 months. The hike hits you on that date, not today.'},
+  {q:'Will the bank raise my EMI or stretch my tenure?',a:'Most banks stretch the tenure and keep the EMI the same. That costs more interest overall — ask which one applies to you.'},
+  {q:'Is there any prepayment charge?',a:'Floating-rate home loans usually have no prepayment charge. Fixed-rate loans sometimes do — check before paying extra.'},
+  {q:'Can I switch to a lower rate (balance transfer)?',a:'Moving the loan to another bank at a lower rate can save lakhs. Ask about processing fees and the new rate first.'},
